@@ -1,7 +1,10 @@
 package com.codegym.web.servlets;
 
 import java.io.IOException;
+
+import com.codegym.web.model.User;
 import com.codegym.web.repository.InMemoryUserRepository;
+import com.codegym.web.utils.UserManager;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,9 +18,21 @@ public class UserUpdateServlet extends HttpServlet {
   }
 
   @Override
-  protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-
+  protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    Long id = Long.valueOf(req.getParameter("id")); //TODO move to private method
+    User user = userRepository.findById(id).orElse(null);//TODO Create and throw own exception
+    req.setAttribute("mode", "edit");
+    req.setAttribute("user", user);
+    req.getRequestDispatcher("/WEB-INF/jsp/form.jsp").forward(req, resp);
   }
 
-
+  @Override
+  protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    User user = UserManager.bindUser(req);
+    if (!userRepository.update(user)) {
+      resp.sendError(400);
+    }
+    req.setAttribute("users", userRepository.findAll());
+    req.getRequestDispatcher("/WEB-INF/jsp/users.jsp").forward(req, resp);
+  }
 }
