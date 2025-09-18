@@ -25,9 +25,13 @@ public class UserCreateServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        User user = UserManager.bindUser(req);
-        userRepository.save(user);
+        addUser(req);
         req.setAttribute("users", userRepository.findAll());
         req.getRequestDispatcher("/WEB-INF/jsp/users.jsp").forward(req, resp);
+    }
+
+    private void addUser(HttpServletRequest req) {
+        User user = UserManager.bindUser(req);
+        userRepository.save(user);
     }
 }

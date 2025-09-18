@@ -17,8 +17,13 @@ public class UserDeleteServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        Long id = Long.valueOf(req.getParameter("id")); //TODO move to private method
-        userRepository.delete(id);
+        deleteUser(req);
+        req.setAttribute("users", userRepository.findAll());
         req.getRequestDispatcher("/WEB-INF/jsp/users.jsp").forward(req, resp);
+    }
+
+    private void deleteUser(HttpServletRequest req) {
+        Long id = Long.valueOf(req.getParameter("id"));
+        userRepository.delete(id);
     }
 }
