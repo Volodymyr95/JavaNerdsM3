@@ -14,8 +14,12 @@ import org.apache.catalina.startup.Tomcat;
 import org.apache.jasper.servlet.JasperInitializer;
 import com.codegym.web.repository.InMemoryUserRepository;
 import com.codegym.web.servlets.UserServlet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class TomcatMain {
+  private static final Logger logger = LoggerFactory.getLogger(TomcatMain.class);
+
   public static void main(String[] args) throws LifecycleException, IOException {
     Tomcat tomcat = new Tomcat();
     tomcat.setPort(8082);
@@ -53,11 +57,14 @@ public class TomcatMain {
 
     tomcat.start();
     System.out.println("== Tomcat started on port " + tomcat.getConnector().getLocalPort());
+    logger.info("Tomcat started on port " + tomcat.getConnector().getLocalPort());
     System.out.println("== Registered servlet mappings:");
+    logger.info("== Registered servlet mappings:");
     context.findChildren();
     for (String pattern : context.findServletMappings()) {
       String name = context.findServletMapping(pattern);
       System.out.println("   " + pattern + " -> " + name);
+      logger.info(" {} -> {}", pattern, name);
     }
     tomcat.getServer().await();
   }
