@@ -2,6 +2,10 @@ package com.codegym.web;
 
 import java.io.File;
 import java.io.IOException;
+
+import com.codegym.web.servlets.UserCreateServlet;
+import com.codegym.web.servlets.UserDeleteServlet;
+import com.codegym.web.servlets.UserUpdateServlet;
 import org.apache.catalina.Context;
 import org.apache.catalina.LifecycleException;
 import org.apache.catalina.Wrapper;
@@ -10,8 +14,12 @@ import org.apache.catalina.startup.Tomcat;
 import org.apache.jasper.servlet.JasperInitializer;
 import com.codegym.web.repository.InMemoryUserRepository;
 import com.codegym.web.servlets.UserServlet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class TomcatMain {
+  private static final Logger logger = LoggerFactory.getLogger(TomcatMain.class);
+
   public static void main(String[] args) throws LifecycleException, IOException {
     Tomcat tomcat = new Tomcat();
     tomcat.setPort(8082);
@@ -37,20 +45,26 @@ public class TomcatMain {
     jsp.setLoadOnStartup(3);
     context.addServletMappingDecoded("*.jsp", "jsp");
     Tomcat.addServlet(context, "userServlet", new UserServlet(inMemoryUserRepository));
+    Tomcat.addServlet(context, "userUpdateServlet", new UserUpdateServlet(inMemoryUserRepository));
+    Tomcat.addServlet(context, "userDeleteServlet", new UserDeleteServlet(inMemoryUserRepository));
+    Tomcat.addServlet(context, "userCreateServlet", new UserCreateServlet(inMemoryUserRepository));
     context.addServletMappingDecoded("/users", "userServlet");
-    context.addServletMappingDecoded("/users/new", "userServlet");
-    context.addServletMappingDecoded("/users/create", "userServlet");
-    context.addServletMappingDecoded("/users/update", "userServlet");
-    context.addServletMappingDecoded("/users/edit", "userServlet");
-    context.addServletMappingDecoded("/users/delete", "userServlet");
+    context.addServletMappingDecoded("/users/new", "userCreateServlet");
+    context.addServletMappingDecoded("/users/create", "userCreateServlet");
+    context.addServletMappingDecoded("/users/update", "userUpdateServlet");
+    context.addServletMappingDecoded("/users/edit", "userUpdateServlet");
+    context.addServletMappingDecoded("/users/delete", "userDeleteServlet");
 
     tomcat.start();
     System.out.println("== Tomcat started on port " + tomcat.getConnector().getLocalPort());
+    logger.info("Tomcat started on port " + tomcat.getConnector().getLocalPort());
     System.out.println("== Registered servlet mappings:");
+    logger.info("== Registered servlet mappings:");
     context.findChildren();
     for (String pattern : context.findServletMappings()) {
       String name = context.findServletMapping(pattern);
       System.out.println("   " + pattern + " -> " + name);
+      logger.info(" {} -> {}", pattern, name);
     }
     tomcat.getServer().await();
   }

@@ -1,2 +1,46 @@
-20:11:09.989 [main] INFO  com.codegym.service.UserService - Finding users by name users
-20:11:28.427 [main] INFO  com.codegym.service.UserService - Finding users by name users
+17:58:21.806 [main] INFO  com.codegym.web.TomcatMain - Tomcat started on port 8082
+17:58:21.808 [main] INFO  com.codegym.web.TomcatMain - == Registered servlet mappings:
+17:58:21.809 [main] INFO  com.codegym.web.TomcatMain -  *.jspx -> jsp
+17:58:21.813 [main] INFO  com.codegym.web.TomcatMain -  /users/delete -> userDeleteServlet
+17:58:21.813 [main] INFO  com.codegym.web.TomcatMain -  /users -> userServlet
+17:58:21.813 [main] INFO  com.codegym.web.TomcatMain -  *.jsp -> jsp
+17:58:21.813 [main] INFO  com.codegym.web.TomcatMain -  /users/update -> userUpdateServlet
+17:58:21.813 [main] INFO  com.codegym.web.TomcatMain -  /users/new -> userCreateServlet
+17:58:21.813 [main] INFO  com.codegym.web.TomcatMain -  /users/edit -> userUpdateServlet
+17:58:21.813 [main] INFO  com.codegym.web.TomcatMain -  /users/create -> userCreateServlet
+17:58:21.813 [main] INFO  com.codegym.web.TomcatMain -  / -> default
+17:58:48.817 [http-nio-8082-exec-1] DEBUG c.c.w.r.InMemoryUserRepository - Deleting user with id 1 from db
+17:58:48.818 [http-nio-8082-exec-1] INFO  c.c.web.servlets.UserDeleteServlet - User with id 1 deleted
+17:58:48.818 [http-nio-8082-exec-1] DEBUG c.c.w.r.InMemoryUserRepository - Getting 0 users from db
+17:59:04.057 [http-nio-8082-exec-5] DEBUG com.codegym.web.utils.UserManager - Binding user with id null
+17:59:04.063 [http-nio-8082-exec-5] DEBUG c.c.w.r.InMemoryUserRepository - Saving user with id 1 to db
+17:59:04.066 [http-nio-8082-exec-5] INFO  c.c.web.servlets.UserCreateServlet - New user with id 1 created
+17:59:04.066 [http-nio-8082-exec-5] DEBUG c.c.w.r.InMemoryUserRepository - Getting 1 users from db
+17:59:08.628 [http-nio-8082-exec-6] DEBUG c.c.web.servlets.UserUpdateServlet - Getting user with id 1
+17:59:08.628 [http-nio-8082-exec-6] DEBUG c.c.w.r.InMemoryUserRepository - Getting user with id 1 from db
+17:59:13.636 [http-nio-8082-exec-7] DEBUG com.codegym.web.utils.UserManager - Binding user with id 1
+17:59:13.636 [http-nio-8082-exec-7] DEBUG c.c.w.r.InMemoryUserRepository - Updating user with id 1 to db
+17:59:13.636 [http-nio-8082-exec-7] INFO  c.c.web.servlets.UserUpdateServlet - User with id 1 updated
+17:59:13.636 [http-nio-8082-exec-7] DEBUG c.c.w.r.InMemoryUserRepository - Getting 1 users from db
+17:59:17.674 [http-nio-8082-exec-8] DEBUG c.c.w.r.InMemoryUserRepository - Deleting user with id 1 from db
+17:59:17.674 [http-nio-8082-exec-8] INFO  c.c.web.servlets.UserDeleteServlet - User with id 1 deleted
+17:59:17.674 [http-nio-8082-exec-8] DEBUG c.c.w.r.InMemoryUserRepository - Getting 0 users from db
+18:00:04.642 [http-nio-8082-exec-10] DEBUG c.c.w.r.InMemoryUserRepository - Deleting user with id 1 from db
+18:00:04.642 [http-nio-8082-exec-10] INFO  c.c.web.servlets.UserDeleteServlet - User with id 1 deleted
+18:00:04.642 [http-nio-8082-exec-10] DEBUG c.c.w.r.InMemoryUserRepository - Getting 0 users from db
+18:00:28.011 [http-nio-8082-exec-1] DEBUG c.c.w.r.InMemoryUserRepository - Getting 0 users from db
+18:07:28.668 [main] INFO  com.codegym.web.TomcatMain - Tomcat started on port 8082
+18:07:28.682 [main] INFO  com.codegym.web.TomcatMain - == Registered servlet mappings:
+18:07:28.686 [main] INFO  com.codegym.web.TomcatMain -  *.jspx -> jsp
+18:07:28.705 [main] INFO  com.codegym.web.TomcatMain -  /users/delete -> userDeleteServlet
+18:07:28.705 [main] INFO  com.codegym.web.TomcatMain -  /users -> userServlet
+18:07:28.705 [main] INFO  com.codegym.web.TomcatMain -  *.jsp -> jsp
+18:07:28.707 [main] INFO  com.codegym.web.TomcatMain -  /users/update -> userUpdateServlet
+18:07:28.707 [main] INFO  com.codegym.web.TomcatMain -  /users/new -> userCreateServlet
+18:07:28.707 [main] INFO  com.codegym.web.TomcatMain -  /users/edit -> userUpdateServlet
+18:07:28.708 [main] INFO  com.codegym.web.TomcatMain -  /users/create -> userCreateServlet
+18:07:28.708 [main] INFO  com.codegym.web.TomcatMain -  / -> default
+18:07:29.289 [http-nio-8082-exec-1] DEBUG c.c.web.servlets.UserCreateServlet - Executing GET method
+18:07:31.898 [http-nio-8082-exec-2] DEBUG c.c.w.r.InMemoryUserRepository - Getting 0 users from db
+18:07:31.922 [http-nio-8082-exec-2] DEBUG c.codegym.web.servlets.UserServlet - Executing GET method
+18:07:35.975 [http-nio-8082-exec-3] DEBUG c.c.web.servlets.UserCreateServlet - Executing GET method
